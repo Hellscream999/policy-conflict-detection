@@ -1,0 +1,86 @@
+{
+ "attributes": {
+  "action_id": {
+   "type": "enum",
+   "values": [
+    "send-info",
+    "__OTHER__"
+   ]
+  },
+  "data_is_npi": {
+   "type": "bool"
+  },
+  "data_is_phi": {
+   "type": "bool"
+  },
+  "history_consumer_opted_out_since_notice": {
+   "type": "bool"
+  },
+  "history_notice_of_potential_disclosure": {
+   "type": "enum",
+   "values": [
+    "at-least-c-ago",
+    "none",
+    "__OTHER__"
+   ]
+  },
+  "oracle_relevant_to_recipient_involvement": {
+   "type": "bool"
+  },
+  "recipient_active_affiliate_of_sender": {
+   "type": "bool"
+  },
+  "recipient_active_close_personal_friend_of_subject": {
+   "type": "bool"
+  },
+  "recipient_active_family_member_of_subject": {
+   "type": "bool"
+  },
+  "recipient_active_identified_by_subject_164_510b": {
+   "type": "bool"
+  },
+  "recipient_active_relative_of_subject": {
+   "type": "bool"
+  },
+  "sender_active_covered_entity": {
+   "type": "bool"
+  },
+  "sender_active_financial_institution": {
+   "type": "bool"
+  },
+  "subject_holds_consumer_of_sender": {
+   "type": "bool"
+  }
+ },
+ "invariants": [],
+ "package": "thesis",
+ "precedence": [],
+ "rules": [
+  {
+   "effect": "Permit",
+   "entry": "rule_0",
+   "id": "HIPAA-164-510b1i-involved-person",
+   "source": "HIPAA"
+  },
+  {
+   "effect": "Deny",
+   "entry": "rule_1",
+   "id": "GLBA-6802b1-opt-out-core",
+   "source": "GLBA"
+  }
+ ],
+ "schema_version": "cpm-1",
+ "sources": {
+  "GLBA": {
+   "citation": "15 U.S.C. 6802(a), (b), (d), (e) as formalized in CMU-CyLab-10-007 (PrivacyLFP)",
+   "kind": "regulation",
+   "mapping_status": "transcribed from a published formalization; see TRANSCRIPTION.md"
+  },
+  "HIPAA": {
+   "citation": "45 CFR 164.502, 164.506, 164.510, 164.512, 164.514(e)-(f) positive norms as formalized in CMU-CyLab-10-007 (PrivacyLFP)",
+   "kind": "regulation",
+   "mapping_status": "transcribed from a published formalization; see TRANSCRIPTION.md"
+  }
+ },
+ "validity_entry": "c0"
+}

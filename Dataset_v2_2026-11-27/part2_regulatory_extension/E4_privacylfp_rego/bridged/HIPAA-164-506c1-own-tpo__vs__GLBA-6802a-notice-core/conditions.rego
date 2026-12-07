@@ -1,0 +1,36 @@
+package thesis
+
+c0 if { input["action_id"] == "send-info" }
+c1 if { input["sender_active_covered_entity"] == true }
+c2 if { input["data_is_phi"] == true }
+c3 if { input["purpose_is_own_treatment_of_sender"] == true }
+c4 if { input["purpose_is_own_payment_of_sender"] == true }
+c5 if { input["purpose_is_own_healthcare_operations_of_sender"] == true }
+c6 if { c3 }
+c6 if { c4 }
+c6 if { c5 }
+c7 if { c0; c1; c2; c6 }
+c8 if { not c7 }
+c9 if { input["oracle_specifically_permitted_or_required_by_law"] == true }
+c10 if { c8 }
+c10 if { c9 }
+c11 if { input["action_id"] == "send-info" }
+c12 if { input["sender_active_covered_entity"] == true }
+c13 if { input["data_is_phi"] == true }
+c14 if { input["purpose_is_own_treatment_of_sender"] == true }
+c15 if { input["purpose_is_own_payment_of_sender"] == true }
+c16 if { input["purpose_is_own_healthcare_operations_of_sender"] == true }
+c17 if { c14 }
+c17 if { c15 }
+c17 if { c16 }
+c18 if { c11; c12; c13; c17 }
+rule_0 if { c18 }
+c19 if { input["action_id"] == "send-info" }
+c20 if { input["sender_active_financial_institution"] == true }
+c21 if { input["recipient_active_affiliate_of_sender"] == false }
+c22 if { input["subject_holds_consumer_of_sender"] == true }
+c23 if { input["data_is_npi"] == true }
+c24 if { input["history_notice_of_disclosure_given_before_or_after"] == true }
+c25 if { not c24 }
+c26 if { c19; c20; c21; c22; c23; c25 }
+rule_1 if { c26 }

@@ -1,0 +1,131 @@
+{
+ "v1": {
+  "eligible_pairs": 131,
+  "checked_pairs": 131,
+  "z3": {
+   "SAT": 7,
+   "UNSAT": 124
+  },
+  "enumeration_vs_z3": {
+   "SAT/SAT/True": 7,
+   "UNSAT/UNSAT/True": 124
+  },
+  "all_agree": true,
+  "matches_design": 131,
+  "planted_found": [
+   "planted F1",
+   "planted F2",
+   "planted F3",
+   "planted F4",
+   "planted F5",
+   "planted F6",
+   "planted F7"
+  ],
+  "rules": 25,
+  "sources": 7,
+  "label": "CONFLICTS_PRESENT",
+  "domains": {
+   "action_id": [
+    "enum",
+    9
+   ],
+   "record_type": [
+    "enum",
+    15
+   ],
+   "contains_pii": [
+    "enum",
+    2
+   ],
+   "under_legal_hold": [
+    "enum",
+    3
+   ],
+   "role": [
+    "enum",
+    5
+   ],
+   "str_flag": [
+    "enum",
+    3
+   ],
+   "documented_purpose": [
+    "enum",
+    2
+   ],
+   "retention_age_years": [
+    "int",
+    8
+   ],
+   "legal_basis": [
+    "enum",
+    3
+   ],
+   "legitimate_need": [
+    "enum",
+    3
+   ],
+   "password_age_days": [
+    "int",
+    3
+   ],
+   "sole_factor": [
+    "enum",
+    3
+   ],
+   "compromise_evidence": [
+    "enum",
+    2
+   ]
+  }
+ },
+ "E4_literal": {
+  "eligible_pairs": 348,
+  "checked_pairs": 348,
+  "z3": {
+   "SAT": 348
+  },
+  "enumeration_vs_z3": {
+   "SAT/SAT/True": 348
+  },
+  "all_agree": true,
+  "matches_design": 348,
+  "rules": 64,
+  "sources": 2,
+  "attributes_whole_family": 305,
+  "max_attributes_in_a_pair": 63,
+  "verifier_labels_per_pair_model": {
+   "CONFLICTS_PRESENT": 348
+  },
+  "enumeration_methods": {
+   "full-enumeration": 161,
+   "pruned-search": 187
+  }
+ },
+ "E4_bridged": {
+  "eligible_pairs": 348,
+  "checked_pairs": 348,
+  "z3": {
+   "SAT": 232,
+   "UNSAT": 116
+  },
+  "enumeration_vs_z3": {
+   "SAT/SAT/True": 232,
+   "UNSAT/UNSAT/True": 116
+  },
+  "all_agree": true,
+  "matches_design": 348,
+  "rules": 64,
+  "sources": 2,
+  "attributes_whole_family": 305,
+  "max_attributes_in_a_pair": 63,
+  "verifier_labels_per_pair_model": {
+   "CONFLICTS_PRESENT": 232,
+   "CROSS_SOURCE_CONFLICT_FREE_WITHIN_SCOPE": 116
+  },
+  "enumeration_methods": {
+   "full-enumeration": 159,
+   "pruned-search": 189
+  }
+ }
+}

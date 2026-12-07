@@ -1,0 +1,39 @@
+package thesis
+
+c0 if { true }
+c1 if { input["action_id"] == "send-info" }
+c2 if { input["sender_active_covered_entity"] == true }
+c3 if { input["recipient_active_business_associate_of_sender"] == true }
+c4 if { input["recipient_active_related_foundation_of_sender"] == true }
+c5 if { c3 }
+c5 if { c4 }
+c6 if { input["data_is_demographic_info"] == true }
+c7 if { input["data_is_healthcare_dates"] == true }
+c8 if { c6 }
+c8 if { c7 }
+c9 if { input["purpose_is_fundraising"] == true }
+c10 if { c1; c2; c5; c8; c9 }
+c11 if { input["action_id"] == "send-info" }
+c12 if { input["sender_active_financial_institution"] == true }
+c13 if { input["recipient_active_affiliate_of_sender"] == false }
+c14 if { input["subject_holds_consumer_of_sender"] == true }
+c15 if { input["data_is_npi"] == true }
+c16 if { input["history_notice_of_potential_disclosure"] == "at-least-c-ago" }
+c17 if { input["history_consumer_opted_out_since_notice"] == false }
+c18 if { c16; c17 }
+c19 if { not c18 }
+c20 if { c11; c12; c13; c14; c15; c19 }
+c21 if { not c20 }
+c22 if { c10; c21 }
+rule_0 if { c22 }
+c23 if { input["action_id"] == "send-info" }
+c24 if { input["sender_active_financial_institution"] == true }
+c25 if { input["recipient_active_affiliate_of_sender"] == false }
+c26 if { input["subject_holds_consumer_of_sender"] == true }
+c27 if { input["data_is_npi"] == true }
+c28 if { input["history_notice_of_potential_disclosure"] == "at-least-c-ago" }
+c29 if { input["history_consumer_opted_out_since_notice"] == false }
+c30 if { c28; c29 }
+c31 if { not c30 }
+c32 if { c23; c24; c25; c26; c27; c31 }
+rule_1 if { c32 }

@@ -1,0 +1,69 @@
+0 bridged HIPAA-164-502a1i-to-individual vs GLBA-6802a-notice-core SAT True 0.4
+50 bridged HIPAA-164-502j2-crime-victim-workforce vs GLBA-6802b1-opt-out-core SAT True 24.0
+100 bridged HIPAA-164-510b1i-involved-person vs GLBA-6802be-opt-out-governed-strict-e5 SAT True 48.3
+150 bridged HIPAA-164-512c-abuse-report vs GLBA-6802a-notice-core SAT True 71.1
+200 bridged HIPAA-164-512f3i-victim-agrees vs GLBA-6802b1-opt-out-core SAT True 94.2
+250 bridged HIPAA-164-512i1-research vs GLBA-6802be-opt-out-governed-strict-e5 SAT True 115.8
+300 bridged HIPAA-164-512k3-protective-services vs GLBA-6802a-notice-core SAT True 137.3
+350 literal HIPAA-164-502a1i-to-individual vs GLBA-6802b1-opt-out-core SAT True 158.2
+400 literal HIPAA-164-502j2-crime-victim-workforce vs GLBA-6802be-opt-out-governed-strict-e5 SAT True 179.0
+450 literal HIPAA-164-510b1ii-notification vs GLBA-6802a-notice-core SAT True 200.0
+500 literal HIPAA-164-512c-abuse-report vs GLBA-6802b1-opt-out-core SAT True 220.9
+550 literal HIPAA-164-512f3i-victim-agrees vs GLBA-6802be-opt-out-governed-strict-e5 SAT True 241.8
+600 literal HIPAA-164-512j1i-serious-threat vs GLBA-6802a-notice-core SAT True 262.5
+650 literal HIPAA-164-512k3-protective-services vs GLBA-6802b1-opt-out-core SAT True 283.0
+{
+ "input": "ground_truth/E4_privacylfp_pair_models_cpm.json",
+ "opa": "Version: 1.21.2",
+ "generator": "research.rego.generate (thesis repository, unchanged)",
+ "pair_models": 696,
+ "elapsed_s": 301.9,
+ "literal": {
+  "pairs": 348,
+  "roundtrip_equal": 348,
+  "opa_compiles": 348,
+  "z3_from_rego": {
+   "SAT": 348
+  },
+  "z3_matches_xacml": 348,
+  "opa_on_rego_witness": {
+   "Conflict": 348
+  },
+  "opa_on_xacml_witness": {
+   "Conflict": 348
+  },
+  "opa_on_empty_request": {
+   "InvalidRequest": 348
+  },
+  "opa_unsat_probe_true_false": {},
+  "all_checks_pass": 348,
+  "max_attributes": 63,
+  "rego_lines_total": 42561
+ },
+ "bridged": {
+  "pairs": 348,
+  "roundtrip_equal": 348,
+  "opa_compiles": 348,
+  "z3_from_rego": {
+   "SAT": 232,
+   "UNSAT": 116
+  },
+  "z3_matches_xacml": 348,
+  "opa_on_rego_witness": {
+   "Conflict": 232
+  },
+  "opa_on_xacml_witness": {
+   "Conflict": 232
+  },
+  "opa_on_empty_request": {
+   "InvalidRequest": 348
+  },
+  "opa_unsat_probe_true_false": {
+   "Permit/InvalidRequest": 116
+  },
+  "all_checks_pass": 348,
+  "max_attributes": 63,
+  "rego_lines_total": 48231
+ },
+ "all_pass": true
+}

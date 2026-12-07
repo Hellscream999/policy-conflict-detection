@@ -1,0 +1,84 @@
+{
+ "attributes": {
+  "action_id": {
+   "type": "enum",
+   "values": [
+    "send-info",
+    "__OTHER__"
+   ]
+  },
+  "data_is_account_number": {
+   "type": "bool"
+  },
+  "data_is_medical_suitability_for_purpose": {
+   "type": "bool"
+  },
+  "history_recipient_later_uses_data_for_marketing": {
+   "type": "bool"
+  },
+  "oracle_specifically_permitted_or_required_by_law": {
+   "type": "bool"
+  },
+  "purpose_is_family_accompaniment_fsa_101b5_and_904": {
+   "type": "bool"
+  },
+  "purpose_is_foreign_service_availability_fsa_101a4_and_504": {
+   "type": "bool"
+  },
+  "purpose_is_security_clearance_eo_10450_and_12698": {
+   "type": "bool"
+  },
+  "recipient_active_affiliate_of_sender": {
+   "type": "bool"
+  },
+  "recipient_active_consumer_reporting_agency": {
+   "type": "bool"
+  },
+  "recipient_active_dos_official": {
+   "type": "bool"
+  },
+  "sender_active_component_of_dos": {
+   "type": "bool"
+  },
+  "sender_active_covered_entity": {
+   "type": "bool"
+  },
+  "sender_active_financial_institution": {
+   "type": "bool"
+  },
+  "subject_holds_consumer_of_sender": {
+   "type": "bool"
+  }
+ },
+ "invariants": [],
+ "package": "thesis",
+ "precedence": [],
+ "rules": [
+  {
+   "effect": "Permit",
+   "entry": "rule_0",
+   "id": "HIPAA-164-512k4-state-department",
+   "source": "HIPAA"
+  },
+  {
+   "effect": "Deny",
+   "entry": "rule_1",
+   "id": "GLBA-6802d-account-number",
+   "source": "GLBA"
+  }
+ ],
+ "schema_version": "cpm-1",
+ "sources": {
+  "GLBA": {
+   "citation": "15 U.S.C. 6802(a), (b), (d), (e) as formalized in CMU-CyLab-10-007 (PrivacyLFP)",
+   "kind": "regulation",
+   "mapping_status": "transcribed from a published formalization; see TRANSCRIPTION.md"
+  },
+  "HIPAA": {
+   "citation": "45 CFR 164.502, 164.506, 164.510, 164.512, 164.514(e)-(f) positive norms as formalized in CMU-CyLab-10-007 (PrivacyLFP)",
+   "kind": "regulation",
+   "mapping_status": "transcribed from a published formalization; see TRANSCRIPTION.md"
+  }
+ },
+ "validity_entry": "c12"
+}

@@ -1,0 +1,192 @@
+{
+ "attributes": {
+  "action_id": {
+   "type": "enum",
+   "values": [
+    "send-info",
+    "__OTHER__"
+   ]
+  },
+  "data_is_npi": {
+   "type": "bool"
+  },
+  "data_is_phi": {
+   "type": "bool"
+  },
+  "history_consumer_consent_for_disclosure_received": {
+   "type": "bool"
+  },
+  "history_data_came_from_consumer_report_by_cra": {
+   "type": "bool"
+  },
+  "history_message_responds_to_request_from_recipient": {
+   "type": "bool"
+  },
+  "history_notice_of_disclosure_given_before_or_after": {
+   "type": "bool"
+  },
+  "oracle_in_accordance_with_fcra": {
+   "type": "bool"
+  },
+  "oracle_in_accordance_with_rfpa": {
+   "type": "bool"
+  },
+  "oracle_recipient_represents_needed_for_employee_safety": {
+   "type": "bool"
+  },
+  "oracle_recipient_represents_needed_for_health_care": {
+   "type": "bool"
+  },
+  "oracle_recipient_represents_needed_for_inmate_safety": {
+   "type": "bool"
+  },
+  "oracle_recipient_represents_needed_for_premises_law_enforcement": {
+   "type": "bool"
+  },
+  "oracle_recipient_represents_needed_for_safety_security_order": {
+   "type": "bool"
+  },
+  "oracle_recipient_represents_needed_for_transport_safety": {
+   "type": "bool"
+  },
+  "oracle_specifically_permitted_or_required_by_law": {
+   "type": "bool"
+  },
+  "purpose_is_authorized_by_law_for_recipient": {
+   "type": "bool"
+  },
+  "purpose_is_compliance_with_investigation": {
+   "type": "bool"
+  },
+  "purpose_is_compliance_with_legal_requirements": {
+   "type": "bool"
+  },
+  "purpose_is_compliance_with_summons": {
+   "type": "bool"
+  },
+  "purpose_is_fraud_prevention": {
+   "type": "bool"
+  },
+  "purpose_is_maintain_consumer_account": {
+   "type": "bool"
+  },
+  "purpose_is_process_consumer_authorized_service": {
+   "type": "bool"
+  },
+  "purpose_is_protect_records_security": {
+   "type": "bool"
+  },
+  "purpose_is_public_safety_investigation": {
+   "type": "bool"
+  },
+  "purpose_is_required_risk_control": {
+   "type": "bool"
+  },
+  "purpose_is_resolve_customer_dispute": {
+   "type": "bool"
+  },
+  "purpose_is_sale_merger_transfer_or_exchange_of_unit": {
+   "type": "bool"
+  },
+  "purpose_is_securitization_or_secondary_sale": {
+   "type": "bool"
+  },
+  "recipient_active_accountant_of_sender": {
+   "type": "bool"
+  },
+  "recipient_active_affiliate_of_sender": {
+   "type": "bool"
+  },
+  "recipient_active_attorney_of_sender": {
+   "type": "bool"
+  },
+  "recipient_active_auditor_of_sender": {
+   "type": "bool"
+  },
+  "recipient_active_beneficial_interest_holder": {
+   "type": "bool"
+  },
+  "recipient_active_compliance_assessor_of_sender": {
+   "type": "bool"
+  },
+  "recipient_active_consumer_reporting_agency": {
+   "type": "bool"
+  },
+  "recipient_active_correctional_institution": {
+   "type": "bool"
+  },
+  "recipient_active_financial_representative_of_subject": {
+   "type": "bool"
+  },
+  "recipient_active_government_regulatory_authority_of_sender": {
+   "type": "bool"
+  },
+  "recipient_active_guaranty_agency": {
+   "type": "bool"
+  },
+  "recipient_active_insurance_rate_advisory_org": {
+   "type": "bool"
+  },
+  "recipient_active_judicial_process": {
+   "type": "bool"
+  },
+  "recipient_active_law_enforcement_agency": {
+   "type": "bool"
+  },
+  "recipient_active_law_enforcement_official": {
+   "type": "bool"
+  },
+  "recipient_active_rating_agency_of_sender": {
+   "type": "bool"
+  },
+  "recipient_active_self_regulatory_org": {
+   "type": "bool"
+  },
+  "sender_active_covered_entity": {
+   "type": "bool"
+  },
+  "sender_active_financial_institution": {
+   "type": "bool"
+  },
+  "subject_holds_consumer_of_sender": {
+   "type": "bool"
+  },
+  "subject_holds_consumer_of_that_unit": {
+   "type": "bool"
+  },
+  "subject_holds_in_lawful_custody_of_recipient": {
+   "type": "bool"
+  }
+ },
+ "invariants": [],
+ "package": "thesis",
+ "precedence": [],
+ "rules": [
+  {
+   "effect": "Permit",
+   "entry": "rule_0",
+   "id": "HIPAA-164-512k5i-correctional",
+   "source": "HIPAA"
+  },
+  {
+   "effect": "Deny",
+   "entry": "rule_1",
+   "id": "GLBA-6802ae-notice-governed",
+   "source": "GLBA"
+  }
+ ],
+ "schema_version": "cpm-1",
+ "sources": {
+  "GLBA": {
+   "citation": "15 U.S.C. 6802(a), (b), (d), (e) as formalized in CMU-CyLab-10-007 (PrivacyLFP)",
+   "kind": "regulation",
+   "mapping_status": "transcribed from a published formalization; see TRANSCRIPTION.md"
+  },
+  "HIPAA": {
+   "citation": "45 CFR 164.502, 164.506, 164.510, 164.512, 164.514(e)-(f) positive norms as formalized in CMU-CyLab-10-007 (PrivacyLFP)",
+   "kind": "regulation",
+   "mapping_status": "transcribed from a published formalization; see TRANSCRIPTION.md"
+  }
+ },
+ "validity_entry": "c0"
+}

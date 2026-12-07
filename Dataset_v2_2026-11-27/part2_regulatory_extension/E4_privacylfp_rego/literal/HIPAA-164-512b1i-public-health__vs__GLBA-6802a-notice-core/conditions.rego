@@ -1,0 +1,33 @@
+package thesis
+
+c0 if { true }
+c1 if { input["action_id"] == "send-info" }
+c2 if { input["sender_active_covered_entity"] == true }
+c3 if { input["recipient_active_public_health_authority"] == true }
+c4 if { input["recipient_active_authorized_by_law_for_purpose"] == true }
+c5 if { c3; c4 }
+c6 if { input["recipient_active_foreign_government_agency"] == true }
+c7 if { input["oracle_disclosure_directed_by_authorized_public_health_authority"] == true }
+c8 if { c6; c7 }
+c9 if { c5 }
+c9 if { c8 }
+c10 if { input["data_is_phi"] == true }
+c11 if { input["purpose_is_disease_prevention_or_control"] == true }
+c12 if { input["purpose_is_public_health_surveillance"] == true }
+c13 if { input["purpose_is_public_health_investigation"] == true }
+c14 if { input["purpose_is_public_health_intervention"] == true }
+c15 if { c11 }
+c15 if { c12 }
+c15 if { c13 }
+c15 if { c14 }
+c16 if { c1; c2; c9; c10; c15 }
+rule_0 if { c16 }
+c17 if { input["action_id"] == "send-info" }
+c18 if { input["sender_active_financial_institution"] == true }
+c19 if { input["recipient_active_affiliate_of_sender"] == false }
+c20 if { input["subject_holds_consumer_of_sender"] == true }
+c21 if { input["data_is_npi"] == true }
+c22 if { input["history_notice_of_disclosure_given_before_or_after"] == true }
+c23 if { not c22 }
+c24 if { c17; c18; c19; c20; c21; c23 }
+rule_1 if { c24 }

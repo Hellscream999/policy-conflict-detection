@@ -1,0 +1,36 @@
+package thesis
+
+valid if {
+    is_object(input)
+    count(input) == 13
+    is_string(input["action_id"])
+    input["action_id"] in {"send-info", "__OTHER__"}
+    is_boolean(input["data_is_npi"])
+    is_boolean(input["data_is_phi"])
+    is_boolean(input["history_notice_of_disclosure_given_before_or_after"])
+    is_boolean(input["oracle_appears_necessary_to_alert_law_enforcement"])
+    is_boolean(input["oracle_believes_emergency_from_abuse_neglect_domestic_violence"])
+    is_boolean(input["oracle_providing_emergency_health_care_to_subject"])
+    is_boolean(input["purpose_is_alert_law_enforcement_to_crime"])
+    is_boolean(input["recipient_active_affiliate_of_sender"])
+    is_boolean(input["recipient_active_law_enforcement_official"])
+    is_boolean(input["sender_active_financial_institution"])
+    is_boolean(input["sender_active_provider"])
+    is_boolean(input["subject_holds_consumer_of_sender"])
+    c0
+}
+
+matched contains "HIPAA-164-512f6-emergency-crime-alert" if { valid; rule_0 }
+matched contains "GLBA-6802a-notice-core" if { valid; rule_1 }
+permit if { valid; rule_0 }
+default permit := false
+deny if { valid; rule_1 }
+default deny := false
+
+decision := "InvalidRequest" if { not valid }
+decision := "Conflict" if { valid; permit; deny }
+decision := "Permit" if { valid; permit; not deny }
+decision := "Deny" if { valid; deny; not permit }
+decision := "NotApplicable" if { valid; not permit; not deny }
+allow := decision == "Permit"
+result := {"decision": decision, "matched": sort(matched), "allow": allow}

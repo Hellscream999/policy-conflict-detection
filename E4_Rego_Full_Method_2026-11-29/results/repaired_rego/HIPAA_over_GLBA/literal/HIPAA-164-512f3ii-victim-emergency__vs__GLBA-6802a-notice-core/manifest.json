@@ -1,0 +1,93 @@
+{
+ "attributes": {
+  "action_id": {
+   "type": "enum",
+   "values": [
+    "send-info",
+    "__OTHER__"
+   ]
+  },
+  "data_is_npi": {
+   "type": "bool"
+  },
+  "data_is_phi": {
+   "type": "bool"
+  },
+  "history_notice_of_disclosure_given_before_or_after": {
+   "type": "bool"
+  },
+  "history_request_received_from_recipient": {
+   "type": "bool"
+  },
+  "oracle_believes_in_best_interest_of_subject": {
+   "type": "bool"
+  },
+  "oracle_recipient_represents_activity_hurt_by_waiting": {
+   "type": "bool"
+  },
+  "oracle_recipient_represents_needed_to_determine_crime": {
+   "type": "bool"
+  },
+  "oracle_recipient_represents_not_used_against_victim": {
+   "type": "bool"
+  },
+  "purpose_is_law_enforcement": {
+   "type": "bool"
+  },
+  "recipient_active_affiliate_of_sender": {
+   "type": "bool"
+  },
+  "recipient_active_law_enforcement_official": {
+   "type": "bool"
+  },
+  "sender_active_covered_entity": {
+   "type": "bool"
+  },
+  "sender_active_financial_institution": {
+   "type": "bool"
+  },
+  "subject_holds_consumer_of_sender": {
+   "type": "bool"
+  },
+  "subject_holds_emergency_circumstance": {
+   "type": "bool"
+  },
+  "subject_holds_suspected_victim_of_crime": {
+   "type": "bool"
+  },
+  "subject_holds_victim_of_crime": {
+   "type": "bool"
+  }
+ },
+ "invariants": [],
+ "package": "thesis",
+ "precedence": [],
+ "rules": [
+  {
+   "effect": "Permit",
+   "entry": "rule_0",
+   "id": "HIPAA-164-512f3ii-victim-emergency",
+   "source": "HIPAA"
+  },
+  {
+   "effect": "Deny",
+   "entry": "rule_1",
+   "id": "GLBA-6802a-notice-core",
+   "source": "GLBA"
+  }
+ ],
+ "schema_version": "cpm-1",
+ "sources": {
+  "GLBA": {
+   "citation": "15 U.S.C. 6802(a), (b), (d), (e) as formalized in CMU-CyLab-10-007 (PrivacyLFP)",
+   "kind": "regulation",
+   "mapping_status": "transcribed from a published formalization; see TRANSCRIPTION.md"
+  },
+  "HIPAA": {
+   "citation": "45 CFR 164.502, 164.506, 164.510, 164.512, 164.514(e)-(f) positive norms as formalized in CMU-CyLab-10-007 (PrivacyLFP)",
+   "kind": "regulation",
+   "mapping_status": "transcribed from a published formalization; see TRANSCRIPTION.md"
+  }
+ },
+ "validity_entry": "c0"
+}

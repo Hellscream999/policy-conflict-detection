@@ -1,0 +1,124 @@
+{
+  "schema_version": "cpm-1",
+  "attributes": {
+    "level": {
+      "type": "int",
+      "min": 0,
+      "max": 4
+    },
+    "flag": {
+      "type": "bool"
+    }
+  },
+  "sources": {
+    "permit_source": {
+      "kind": "synthetic",
+      "citation": "Constructed shared-semantics comparison C11_double_negation",
+      "mapping_status": "algorithm calibration only"
+    },
+    "deny_source": {
+      "kind": "synthetic",
+      "citation": "Constructed shared-semantics comparison C11_double_negation",
+      "mapping_status": "algorithm calibration only"
+    }
+  },
+  "rules": [
+    {
+      "id": "permit",
+      "source": "permit_source",
+      "effect": "Permit",
+      "condition": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "ge",
+                "attr": "level",
+                "value": 0
+              },
+              {
+                "op": "le",
+                "attr": "level",
+                "value": 4
+              },
+              {
+                "op": "or",
+                "args": [
+                  {
+                    "op": "eq",
+                    "attr": "flag",
+                    "value": true
+                  },
+                  {
+                    "op": "eq",
+                    "attr": "flag",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "arg": {
+              "op": "not",
+              "arg": {
+                "op": "ge",
+                "attr": "level",
+                "value": 3
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "deny",
+      "source": "deny_source",
+      "effect": "Deny",
+      "condition": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "ge",
+                "attr": "level",
+                "value": 0
+              },
+              {
+                "op": "le",
+                "attr": "level",
+                "value": 4
+              },
+              {
+                "op": "or",
+                "args": [
+                  {
+                    "op": "eq",
+                    "attr": "flag",
+                    "value": true
+                  },
+                  {
+                    "op": "eq",
+                    "attr": "flag",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "le",
+            "attr": "level",
+            "value": 3
+          }
+        ]
+      }
+    }
+  ],
+  "validity": true
+}

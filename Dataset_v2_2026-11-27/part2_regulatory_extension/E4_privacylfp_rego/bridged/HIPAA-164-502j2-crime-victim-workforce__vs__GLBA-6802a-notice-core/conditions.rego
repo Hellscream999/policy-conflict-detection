@@ -1,0 +1,30 @@
+package thesis
+
+c0 if { input["action_id"] == "send-info" }
+c1 if { input["sender_belongs_workforce_member_of_a_covered_entity"] == true }
+c2 if { input["sender_active_victim_of_crime"] == true }
+c3 if { input["recipient_active_law_enforcement_official"] == true }
+c4 if { input["subject_holds_suspected_perpetrator_of_that_crime"] == true }
+c5 if { input["data_is_info_164_512f2i"] == true }
+c6 if { c0; c1; c2; c3; c4; c5 }
+c7 if { not c6 }
+c8 if { input["oracle_specifically_permitted_or_required_by_law"] == true }
+c9 if { c7 }
+c9 if { c8 }
+c10 if { input["action_id"] == "send-info" }
+c11 if { input["sender_belongs_workforce_member_of_a_covered_entity"] == true }
+c12 if { input["sender_active_victim_of_crime"] == true }
+c13 if { input["recipient_active_law_enforcement_official"] == true }
+c14 if { input["subject_holds_suspected_perpetrator_of_that_crime"] == true }
+c15 if { input["data_is_info_164_512f2i"] == true }
+c16 if { c10; c11; c12; c13; c14; c15 }
+rule_0 if { c16 }
+c17 if { input["action_id"] == "send-info" }
+c18 if { input["sender_active_financial_institution"] == true }
+c19 if { input["recipient_active_affiliate_of_sender"] == false }
+c20 if { input["subject_holds_consumer_of_sender"] == true }
+c21 if { input["data_is_npi"] == true }
+c22 if { input["history_notice_of_disclosure_given_before_or_after"] == true }
+c23 if { not c22 }
+c24 if { c17; c18; c19; c20; c21; c23 }
+rule_1 if { c24 }

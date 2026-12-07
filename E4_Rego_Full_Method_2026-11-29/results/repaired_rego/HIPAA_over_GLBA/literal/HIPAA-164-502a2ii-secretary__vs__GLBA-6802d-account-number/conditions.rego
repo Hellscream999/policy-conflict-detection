@@ -1,0 +1,27 @@
+package thesis
+
+c0 if { true }
+c1 if { input["action_id"] == "send-info" }
+c2 if { input["sender_active_covered_entity"] == true }
+c3 if { input["recipient_active_secretary"] == true }
+c4 if { input["data_is_phi"] == true }
+c5 if { input["purpose_is_compliance_investigation_of_sender"] == true }
+c6 if { c1; c2; c3; c4; c5 }
+rule_0 if { c6 }
+c7 if { input["action_id"] == "send-info" }
+c8 if { input["sender_active_financial_institution"] == true }
+c9 if { input["recipient_active_affiliate_of_sender"] == false }
+c10 if { input["subject_holds_consumer_of_sender"] == true }
+c11 if { input["data_is_account_number"] == true }
+c12 if { input["history_recipient_later_uses_data_for_marketing"] == true }
+c13 if { input["recipient_active_consumer_reporting_agency"] == false }
+c14 if { c7; c8; c9; c10; c11; c12; c13 }
+c15 if { input["action_id"] == "send-info" }
+c16 if { input["sender_active_covered_entity"] == true }
+c17 if { input["recipient_active_secretary"] == true }
+c18 if { input["data_is_phi"] == true }
+c19 if { input["purpose_is_compliance_investigation_of_sender"] == true }
+c20 if { c15; c16; c17; c18; c19 }
+c21 if { not c20 }
+c22 if { c14; c21 }
+rule_1 if { c22 }

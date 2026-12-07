@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 922" width="700" height="922" font-family="Times New Roman, Liberation Serif, serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5d6b7e"/>
+    </marker>
+    <marker id="ahl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f7f8a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="700" height="922" fill="#ffffff"/>
+
+  <!-- ===== Inputs ===== -->
+  <rect x="62" y="8" width="262" height="64" rx="5" fill="#1b2a44"/>
+  <text x="193" y="32" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Regulations and standards</text>
+  <text x="193" y="50" text-anchor="middle" font-size="12" fill="#c9d3e3">GDPR · AMLD · DORA · SOX</text>
+  <text x="193" y="65" text-anchor="middle" font-size="12" fill="#c9d3e3">PCI DSS · NIST SP 800-63B</text>
+
+  <rect x="336" y="8" width="148" height="64" rx="5" fill="#1b2a44"/>
+  <text x="410" y="36" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Internal policies</text>
+  <text x="410" y="55" text-anchor="middle" font-size="12" fill="#c9d3e3">organization rules</text>
+
+  <rect x="496" y="8" width="194" height="64" rx="5" fill="#1b2a44"/>
+  <text x="593" y="36" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Existing policies</text>
+  <text x="593" y="55" text-anchor="middle" font-size="12" fill="#c9d3e3">XACML · Rego</text>
+
+  <!-- human step -->
+  <line x1="193" y1="72" x2="193" y2="94" stroke="#5d6b7e" stroke-width="1.4" marker-end="url(#ah)"/>
+  <line x1="410" y1="72" x2="410" y2="94" stroke="#5d6b7e" stroke-width="1.4" marker-end="url(#ah)"/>
+  <rect x="62" y="96" width="422" height="52" rx="5" fill="#fafafa" stroke="#7a8696" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="273" y="117" text-anchor="middle" font-size="13" font-weight="bold" fill="#33404f">Human step, outside the computational evaluation</text>
+  <text x="273" y="137" text-anchor="middle" font-size="12" fill="#4a5666">Each clause is written as an XACML rule and recorded in a clause-to-rule table</text>
+
+  <!-- into Stage 1 -->
+  <line x1="273" y1="148" x2="273" y2="178" stroke="#5d6b7e" stroke-width="1.4" marker-end="url(#ah)"/>
+  <polyline points="593,72 593,160 560,160 560,178" fill="none" stroke="#5d6b7e" stroke-width="1.4" marker-end="url(#ah)"/>
+
+  <!-- ===== Stage 1 ===== -->
+  <rect x="62" y="180" width="628" height="66" rx="5" fill="#ffffff" stroke="#9aa7b8" stroke-width="1.3"/>
+  <text x="78" y="202" font-size="15" font-weight="bold" fill="#1f6f6a">Stage 1 — Normalize</text>
+  <text x="78" y="221" font-size="13" fill="#1d2633">Import supported XACML and Rego into the Common Policy Model (CPM); reject everything else with a reason.</text>
+  <text x="78" y="238" font-size="12" fill="#5d6b7e">attributes and domains · rules (source, effect, condition) · hash of every source file</text>
+
+  <line x1="376" y1="246" x2="376" y2="272" stroke="#5d6b7e" stroke-width="1.4" marker-end="url(#ah)"/>
+  <text x="388" y="263" font-size="11.5" font-style="italic" fill="#5d6b7e">rules in the CPM</text>
+
+  <!-- ===== Stage 2 ===== -->
+  <rect x="62" y="274" width="628" height="66" rx="5" fill="#ffffff" stroke="#9aa7b8" stroke-width="1.3"/>
+  <text x="78" y="296" font-size="15" font-weight="bold" fill="#1f6f6a">Stage 2 — Prune (sound, mandatory)</text>
+  <text x="78" y="315" font-size="13" fill="#1d2633">Necessary-equality filter · logical prefilter over both conditions and the validity predicate</text>
+  <text x="78" y="332" font-size="12" fill="#5d6b7e">Sets aside only pairs proved unable to conflict (Proposition 4.3); every other pair goes to Stage 3.</text>
+
+  <line x1="376" y1="340" x2="376" y2="366" stroke="#5d6b7e" stroke-width="1.4" marker-end="url(#ah)"/>
+  <text x="388" y="357" font-size="11.5" font-style="italic" fill="#5d6b7e">eligible pairs that Stage 2 keeps</text>
+
+  <!-- ===== Stage 3 ===== -->
+  <rect x="62" y="368" width="628" height="150" rx="5" fill="#ffffff" stroke="#9aa7b8" stroke-width="1.3"/>
+  <text x="78" y="390" font-size="15" font-weight="bold" fill="#1f6f6a">Stage 3 — Verify (Z3 SMT solver)</text>
+  <text x="78" y="409" font-size="13" fill="#1d2633">For every pair that Stage 2 keeps: is there a valid request that satisfies both conditions?</text>
+
+  <rect x="78" y="420" width="184" height="86" rx="5" fill="#e8f3ea" stroke="#7fb08a" stroke-width="1.2"/>
+  <text x="170" y="443" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#2e6b3c">UNSAT</text>
+  <text x="170" y="463" text-anchor="middle" font-size="12" fill="#1d2633">no request is covered</text>
+  <text x="170" y="478" text-anchor="middle" font-size="12" fill="#1d2633">by both rules</text>
+
+  <rect x="274" y="420" width="204" height="86" rx="5" fill="#fdf3dd" stroke="#d9a441" stroke-width="1.2"/>
+  <text x="376" y="443" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#8a5a00">SAT: conflict confirmed</text>
+  <text x="376" y="463" text-anchor="middle" font-size="12" fill="#1d2633">the model is decoded into a</text>
+  <text x="376" y="478" text-anchor="middle" font-size="12" fill="#1d2633">witness request, which is</text>
+  <text x="376" y="493" text-anchor="middle" font-size="12" fill="#1d2633">replayed independently</text>
+
+  <rect x="490" y="420" width="184" height="86" rx="5" fill="#f1f2f4" stroke="#9aa1ab" stroke-width="1.2"/>
+  <text x="582" y="443" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#4a5260">Unresolved</text>
+  <text x="582" y="463" text-anchor="middle" font-size="12" fill="#1d2633">timeout or resource limit:</text>
+  <text x="582" y="478" text-anchor="middle" font-size="12" fill="#1d2633">reported, never read</text>
+  <text x="582" y="493" text-anchor="middle" font-size="12" fill="#1d2633">as no conflict</text>
+
+  <line x1="376" y1="518" x2="376" y2="544" stroke="#5d6b7e" stroke-width="1.4" marker-end="url(#ah)"/>
+  <text x="388" y="535" font-size="11.5" font-style="italic" fill="#5d6b7e">confirmed conflicts</text>
+
+  <!-- ===== Stage 4 ===== -->
+  <rect x="62" y="546" width="628" height="154" rx="5" fill="#ffffff" stroke="#9aa7b8" stroke-width="1.3"/>
+  <text x="78" y="568" font-size="15" font-weight="bold" fill="#1f6f6a">Stage 4 — Resolve</text>
+
+  <rect x="78" y="578" width="356" height="110" rx="5" fill="#f7f9fb" stroke="#c3ccd8" stroke-width="1.1"/>
+  <text x="90" y="597" font-size="12.5" font-weight="bold" fill="#1d2633">Source-order compilation, or the checked transaction</text>
+  <text x="90" y="614" font-size="12" fill="#1d2633">(listed order or settled-winner selection): one losing</text>
+  <text x="90" y="629" font-size="12" fill="#1d2633">rule is narrowed at each step.</text>
+  <text x="90" y="648" font-size="12" fill="#1d2633">The transaction refuses and commits nothing if a rule</text>
+  <text x="90" y="663" font-size="12" fill="#1d2633">would be emptied, a requirement would be broken, or</text>
+  <text x="90" y="678" font-size="12" fill="#1d2633">a conflict has no approved direction.</text>
+
+  <rect x="446" y="578" width="228" height="110" rx="5" fill="#fafafa" stroke="#7a8696" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="560" y="597" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#33404f">Approved before the run</text>
+  <text x="560" y="615" text-anchor="middle" font-size="12" fill="#4a5666">(human decision)</text>
+  <text x="560" y="634" text-anchor="middle" font-size="12" fill="#1d2633">source priorities</text>
+  <text x="560" y="650" text-anchor="middle" font-size="12" fill="#1d2633">Must-Permit and Must-Deny requirements</text>
+  <text x="560" y="666" text-anchor="middle" font-size="12" fill="#1d2633">bound to the policy hash</text>
+  <line x1="446" y1="627" x2="436" y2="627" stroke="#5d6b7e" stroke-width="1.4" marker-end="url(#ah)"/>
+
+  <line x1="376" y1="700" x2="376" y2="726" stroke="#5d6b7e" stroke-width="1.4" marker-end="url(#ah)"/>
+  <text x="388" y="717" font-size="11.5" font-style="italic" fill="#5d6b7e">no open conflict left</text>
+
+  <!-- ===== Final check ===== -->
+  <rect x="62" y="728" width="628" height="62" rx="5" fill="#eef3f9" stroke="#8ea4c2" stroke-width="1.5"/>
+  <text x="376" y="752" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1b2a44">Final exhaustive cross-source check</text>
+  <text x="376" y="772" text-anchor="middle" font-size="12.5" fill="#1d2633">Every eligible pair is UNSAT and every requirement holds on the valid request space;</text>
+  <text x="376" y="786" text-anchor="middle" font-size="12.5" fill="#1d2633">required before any conflict-free claim, within the supported fragment.</text>
+
+  <line x1="376" y1="790" x2="376" y2="816" stroke="#5d6b7e" stroke-width="1.4" marker-end="url(#ah)"/>
+
+  <!-- ===== Stage 5 ===== -->
+  <rect x="62" y="818" width="628" height="68" rx="5" fill="#1b2a44"/>
+  <text x="376" y="842" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Stage 5 — Output and report</text>
+  <text x="376" y="861" text-anchor="middle" font-size="12.5" fill="#c9d3e3">Rego, and XACML where the policy is unambiguous; both run in OPA and Balana.</text>
+  <text x="376" y="877" text-anchor="middle" font-size="12.5" fill="#c9d3e3">The report lists witnesses, edits and refusal reasons.</text>
+
+  <!-- ===== Loop 2: Stage 4 back to Stage 3 ===== -->
+  <polyline points="62,630 40,630 40,445 60,445" fill="none" stroke="#2f7f8a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ahl)"/>
+  <text x="34" y="538" text-anchor="middle" font-size="11.5" fill="#2f7f8a" transform="rotate(-90 34 538)">Loop 2: all eligible pairs re-checked after each edit</text>
+
+  <!-- ===== Loop 1: Stage 5 back to Stage 1 ===== -->
+  <polyline points="62,852 16,852 16,213 60,213" fill="none" stroke="#2f7f8a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ahl)"/>
+  <text x="10" y="526" text-anchor="middle" font-size="11.5" fill="#2f7f8a" transform="rotate(-90 10 526)">Loop 1: round trip, output re-imported and decisions compared</text>
+
+  <!-- footer -->
+  <text x="376" y="914" text-anchor="middle" font-size="11.5" font-style="italic" fill="#5d6b7e">Dashed boxes: human steps. Dashed arrows: feedback checks, which do not replace the final exhaustive check.</text>
+</svg>

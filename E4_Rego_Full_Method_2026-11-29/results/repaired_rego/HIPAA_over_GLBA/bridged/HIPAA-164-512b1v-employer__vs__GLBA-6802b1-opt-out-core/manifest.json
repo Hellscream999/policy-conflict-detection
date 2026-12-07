@@ -1,0 +1,101 @@
+{
+ "attributes": {
+  "action_id": {
+   "type": "enum",
+   "values": [
+    "send-info",
+    "__OTHER__"
+   ]
+  },
+  "data_is_medical_surveillance_findings": {
+   "type": "bool"
+  },
+  "data_is_npi": {
+   "type": "bool"
+  },
+  "data_is_workplace_injury_findings": {
+   "type": "bool"
+  },
+  "history_consumer_opted_out_since_notice": {
+   "type": "bool"
+  },
+  "history_notice_of_potential_disclosure": {
+   "type": "enum",
+   "values": [
+    "at-least-c-ago",
+    "none",
+    "__OTHER__"
+   ]
+  },
+  "history_notice_of_workplace_disclosure_sent_to_subject": {
+   "type": "bool"
+  },
+  "oracle_specifically_permitted_or_required_by_law": {
+   "type": "bool"
+  },
+  "purpose_is_obligation_to_perform_medical_surveillance": {
+   "type": "bool"
+  },
+  "purpose_is_obligation_to_record_workplace_injury": {
+   "type": "bool"
+  },
+  "recipient_active_affiliate_of_sender": {
+   "type": "bool"
+  },
+  "recipient_active_employer": {
+   "type": "bool"
+  },
+  "sender_active_financial_institution": {
+   "type": "bool"
+  },
+  "sender_active_provider": {
+   "type": "bool"
+  },
+  "sender_belongs_provides_injury_evaluation_for_recipient": {
+   "type": "bool"
+  },
+  "sender_belongs_provides_medical_surveillance_for_recipient": {
+   "type": "bool"
+  },
+  "sender_belongs_workforce_member_of_recipient": {
+   "type": "bool"
+  },
+  "subject_holds_consumer_of_sender": {
+   "type": "bool"
+  },
+  "subject_holds_workforce_member_of_recipient": {
+   "type": "bool"
+  }
+ },
+ "invariants": [],
+ "package": "thesis",
+ "precedence": [],
+ "rules": [
+  {
+   "effect": "Permit",
+   "entry": "rule_0",
+   "id": "HIPAA-164-512b1v-employer",
+   "source": "HIPAA"
+  },
+  {
+   "effect": "Deny",
+   "entry": "rule_1",
+   "id": "GLBA-6802b1-opt-out-core",
+   "source": "GLBA"
+  }
+ ],
+ "schema_version": "cpm-1",
+ "sources": {
+  "GLBA": {
+   "citation": "15 U.S.C. 6802(a), (b), (d), (e) as formalized in CMU-CyLab-10-007 (PrivacyLFP)",
+   "kind": "regulation",
+   "mapping_status": "transcribed from a published formalization; see TRANSCRIPTION.md"
+  },
+  "HIPAA": {
+   "citation": "45 CFR 164.502, 164.506, 164.510, 164.512, 164.514(e)-(f) positive norms as formalized in CMU-CyLab-10-007 (PrivacyLFP)",
+   "kind": "regulation",
+   "mapping_status": "transcribed from a published formalization; see TRANSCRIPTION.md"
+  }
+ },
+ "validity_entry": "c19"
+}

@@ -1,0 +1,145 @@
+package thesis
+
+c0 if { input["action_id"] == "send-info" }
+c1 if { input["sender_active_covered_entity"] == true }
+c2 if { input["recipient_active_law_enforcement_official"] == true }
+c3 if { input["data_is_name_and_address"] == true }
+c4 if { input["data_is_date_and_place_of_birth"] == true }
+c5 if { input["data_is_social_security_number"] == true }
+c6 if { input["data_is_abo_blood_type_and_rh_factor"] == true }
+c7 if { input["data_is_type_of_injury"] == true }
+c8 if { input["data_is_date_and_time_of_treatment"] == true }
+c9 if { input["data_is_date_and_time_of_death"] == true }
+c10 if { input["data_is_distinguishing_physical_characteristics"] == true }
+c11 if { c3 }
+c11 if { c4 }
+c11 if { c5 }
+c11 if { c6 }
+c11 if { c7 }
+c11 if { c8 }
+c11 if { c9 }
+c11 if { c10 }
+c12 if { input["purpose_is_law_enforcement_identify_or_locate_subject"] == true }
+c13 if { input["history_request_received_from_recipient"] == true }
+c14 if { c0; c1; c2; c11; c12; c13 }
+c15 if { not c14 }
+c16 if { input["oracle_specifically_permitted_or_required_by_law"] == true }
+c17 if { c15 }
+c17 if { c16 }
+c18 if { input["action_id"] == "send-info" }
+c19 if { input["sender_active_covered_entity"] == true }
+c20 if { input["recipient_active_law_enforcement_official"] == true }
+c21 if { input["data_is_name_and_address"] == true }
+c22 if { input["data_is_date_and_place_of_birth"] == true }
+c23 if { input["data_is_social_security_number"] == true }
+c24 if { input["data_is_abo_blood_type_and_rh_factor"] == true }
+c25 if { input["data_is_type_of_injury"] == true }
+c26 if { input["data_is_date_and_time_of_treatment"] == true }
+c27 if { input["data_is_date_and_time_of_death"] == true }
+c28 if { input["data_is_distinguishing_physical_characteristics"] == true }
+c29 if { c21 }
+c29 if { c22 }
+c29 if { c23 }
+c29 if { c24 }
+c29 if { c25 }
+c29 if { c26 }
+c29 if { c27 }
+c29 if { c28 }
+c30 if { input["purpose_is_law_enforcement_identify_or_locate_subject"] == true }
+c31 if { input["history_request_received_from_recipient"] == true }
+c32 if { c18; c19; c20; c29; c30; c31 }
+rule_0 if { c32 }
+c33 if { input["action_id"] == "send-info" }
+c34 if { input["sender_active_financial_institution"] == true }
+c35 if { input["recipient_active_affiliate_of_sender"] == false }
+c36 if { input["subject_holds_consumer_of_sender"] == true }
+c37 if { input["data_is_npi"] == true }
+c38 if { input["history_notice_of_potential_disclosure"] == "at-least-c-ago" }
+c39 if { input["history_consumer_opted_out_since_notice"] == false }
+c40 if { c38; c39 }
+c41 if { not c40 }
+c42 if { input["sender_active_financial_institution"] == true }
+c43 if { input["recipient_active_affiliate_of_sender"] == false }
+c44 if { input["subject_holds_consumer_of_sender"] == true }
+c45 if { input["data_is_npi"] == true }
+c46 if { input["purpose_is_perform_services_for_sender"] == true }
+c47 if { input["history_notice_of_potential_disclosure"] == "none" }
+c48 if { not c47 }
+c49 if { input["oracle_confidentiality_agreement_exists"] == true }
+c50 if { c42; c43; c44; c45; c46; c48; c49 }
+c51 if { not c50 }
+c52 if { input["purpose_is_process_consumer_authorized_service"] == true }
+c53 if { input["purpose_is_maintain_consumer_account"] == true }
+c54 if { input["purpose_is_securitization_or_secondary_sale"] == true }
+c55 if { c52 }
+c55 if { c53 }
+c55 if { c54 }
+c56 if { not c55 }
+c57 if { input["history_consumer_consent_for_disclosure_received"] == true }
+c58 if { not c57 }
+c59 if { input["purpose_is_protect_records_security"] == true }
+c60 if { input["purpose_is_fraud_prevention"] == true }
+c61 if { input["purpose_is_required_risk_control"] == true }
+c62 if { input["purpose_is_resolve_customer_dispute"] == true }
+c63 if { input["recipient_active_beneficial_interest_holder"] == true }
+c64 if { input["recipient_active_financial_representative_of_subject"] == true }
+c65 if { c59 }
+c65 if { c60 }
+c65 if { c61 }
+c65 if { c62 }
+c65 if { c63 }
+c65 if { c64 }
+c66 if { not c65 }
+c67 if { input["recipient_active_insurance_rate_advisory_org"] == true }
+c68 if { input["recipient_active_guaranty_agency"] == true }
+c69 if { input["recipient_active_rating_agency_of_sender"] == true }
+c70 if { input["recipient_active_compliance_assessor_of_sender"] == true }
+c71 if { input["recipient_active_attorney_of_sender"] == true }
+c72 if { input["recipient_active_accountant_of_sender"] == true }
+c73 if { input["recipient_active_auditor_of_sender"] == true }
+c74 if { c67 }
+c74 if { c68 }
+c74 if { c69 }
+c74 if { c70 }
+c74 if { c71 }
+c74 if { c72 }
+c74 if { c73 }
+c75 if { not c74 }
+c76 if { input["oracle_specifically_permitted_or_required_by_law"] == true }
+c77 if { input["oracle_in_accordance_with_rfpa"] == true }
+c78 if { input["recipient_active_law_enforcement_agency"] == true }
+c79 if { input["recipient_active_self_regulatory_org"] == true }
+c80 if { input["purpose_is_public_safety_investigation"] == true }
+c81 if { c78 }
+c81 if { c79 }
+c81 if { c80 }
+c82 if { c76; c77; c81 }
+c83 if { not c82 }
+c84 if { input["recipient_active_consumer_reporting_agency"] == true }
+c85 if { input["oracle_in_accordance_with_fcra"] == true }
+c86 if { c84; c85 }
+c87 if { input["history_data_came_from_consumer_report_by_cra"] == true }
+c88 if { c86 }
+c88 if { c87 }
+c89 if { not c88 }
+c90 if { input["purpose_is_sale_merger_transfer_or_exchange_of_unit"] == true }
+c91 if { input["subject_holds_consumer_of_that_unit"] == true }
+c92 if { c90; c91 }
+c93 if { not c92 }
+c94 if { input["purpose_is_compliance_with_legal_requirements"] == true }
+c95 if { input["purpose_is_compliance_with_investigation"] == true }
+c96 if { input["purpose_is_compliance_with_summons"] == true }
+c97 if { input["history_message_responds_to_request_from_recipient"] == true }
+c98 if { input["recipient_active_judicial_process"] == true }
+c99 if { input["recipient_active_government_regulatory_authority_of_sender"] == true }
+c100 if { c98 }
+c100 if { c99 }
+c101 if { input["purpose_is_authorized_by_law_for_recipient"] == true }
+c102 if { c97; c100; c101 }
+c103 if { c94 }
+c103 if { c95 }
+c103 if { c96 }
+c103 if { c102 }
+c104 if { not c103 }
+c105 if { c33; c34; c35; c36; c37; c41; c51; c56; c58; c66; c75; c83; c89; c93; c104 }
+rule_1 if { c105 }

@@ -1,0 +1,50 @@
+package thesis
+
+c0 if { input["action_id"] == "send-info" }
+c1 if { input["sender_active_covered_entity"] == true }
+c2 if { input["recipient_active_business_associate_of_sender"] == true }
+c3 if { input["recipient_active_related_foundation_of_sender"] == true }
+c4 if { c2 }
+c4 if { c3 }
+c5 if { input["data_is_demographic_info"] == true }
+c6 if { input["data_is_healthcare_dates"] == true }
+c7 if { c5 }
+c7 if { c6 }
+c8 if { input["purpose_is_fundraising"] == true }
+c9 if { c0; c1; c4; c7; c8 }
+c10 if { not c9 }
+c11 if { input["oracle_specifically_permitted_or_required_by_law"] == true }
+c12 if { c10 }
+c12 if { c11 }
+c13 if { input["action_id"] == "send-info" }
+c14 if { input["sender_active_covered_entity"] == true }
+c15 if { input["recipient_active_business_associate_of_sender"] == true }
+c16 if { input["recipient_active_related_foundation_of_sender"] == true }
+c17 if { c15 }
+c17 if { c16 }
+c18 if { input["data_is_demographic_info"] == true }
+c19 if { input["data_is_healthcare_dates"] == true }
+c20 if { c18 }
+c20 if { c19 }
+c21 if { input["purpose_is_fundraising"] == true }
+c22 if { c13; c14; c17; c20; c21 }
+c23 if { input["action_id"] == "send-info" }
+c24 if { input["sender_active_financial_institution"] == true }
+c25 if { input["recipient_active_affiliate_of_sender"] == false }
+c26 if { input["subject_holds_consumer_of_sender"] == true }
+c27 if { input["data_is_npi"] == true }
+c28 if { input["history_notice_of_disclosure_given_before_or_after"] == true }
+c29 if { not c28 }
+c30 if { c23; c24; c25; c26; c27; c29 }
+c31 if { not c30 }
+c32 if { c22; c31 }
+rule_0 if { c32 }
+c33 if { input["action_id"] == "send-info" }
+c34 if { input["sender_active_financial_institution"] == true }
+c35 if { input["recipient_active_affiliate_of_sender"] == false }
+c36 if { input["subject_holds_consumer_of_sender"] == true }
+c37 if { input["data_is_npi"] == true }
+c38 if { input["history_notice_of_disclosure_given_before_or_after"] == true }
+c39 if { not c38 }
+c40 if { c33; c34; c35; c36; c37; c39 }
+rule_1 if { c40 }

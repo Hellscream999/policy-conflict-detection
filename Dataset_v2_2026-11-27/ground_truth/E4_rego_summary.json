@@ -1,0 +1,55 @@
+{
+ "input": "ground_truth/E4_privacylfp_pair_models_cpm.json",
+ "opa": "Version: 1.21.2",
+ "generator": "research.rego.generate (thesis repository, unchanged)",
+ "pair_models": 696,
+ "elapsed_s": 301.9,
+ "literal": {
+  "pairs": 348,
+  "roundtrip_equal": 348,
+  "opa_compiles": 348,
+  "z3_from_rego": {
+   "SAT": 348
+  },
+  "z3_matches_xacml": 348,
+  "opa_on_rego_witness": {
+   "Conflict": 348
+  },
+  "opa_on_xacml_witness": {
+   "Conflict": 348
+  },
+  "opa_on_empty_request": {
+   "InvalidRequest": 348
+  },
+  "opa_unsat_probe_true_false": {},
+  "all_checks_pass": 348,
+  "max_attributes": 63,
+  "rego_lines_total": 42561
+ },
+ "bridged": {
+  "pairs": 348,
+  "roundtrip_equal": 348,
+  "opa_compiles": 348,
+  "z3_from_rego": {
+   "SAT": 232,
+   "UNSAT": 116
+  },
+  "z3_matches_xacml": 348,
+  "opa_on_rego_witness": {
+   "Conflict": 232
+  },
+  "opa_on_xacml_witness": {
+   "Conflict": 232
+  },
+  "opa_on_empty_request": {
+   "InvalidRequest": 348
+  },
+  "opa_unsat_probe_true_false": {
+   "Permit/InvalidRequest": 116
+  },
+  "all_checks_pass": 348,
+  "max_attributes": 63,
+  "rego_lines_total": 48231
+ },
+ "all_pass": true
+}
